@@ -42,7 +42,7 @@ const Meta = ({ project }) => (
 /** The strongest project: it gets the full width and its test results. */
 export function LeadCard({ project }) {
   return (
-    <article className="card group relative grid overflow-hidden rounded-2xl border border-line bg-navy transition-colors hover:border-accent lg:grid-cols-[1.02fr_1fr]">
+    <article className="card group relative grid overflow-hidden rounded-2xl border border-line bg-navy transition-colors hover:border-accent xl:grid-cols-[1fr_1.05fr]">
       <div className="flex flex-col gap-6 p-6 sm:p-9 lg:p-10">
         <Meta project={project} />
         <div>
@@ -62,8 +62,9 @@ export function LeadCard({ project }) {
         <Stack items={project.stack} />
         <div className="mt-auto"><Actions project={project} main /></div>
       </div>
-      <div className="shot min-h-72 rounded-none border-0 lg:relative">
-        <div className="h-full lg:absolute lg:inset-0 lg:pt-11 lg:pl-2"><div className="h-full overflow-hidden lg:rounded-tl-xl lg:border-t lg:border-l lg:border-line [&_img]:object-right-top"><Picture {...project.image} sizes="(min-width: 64rem) 640px, 100vw" /></div></div>
+      {/* The whole screenshot, never cropped: the FAKE verdict is at its left edge */}
+      <div className="flex items-center px-6 pb-6 sm:px-9 sm:pb-9 xl:py-10 xl:pr-10 xl:pl-0">
+        <div className="shot w-full [&_img]:h-auto"><Picture {...project.image} sizes="(min-width: 80rem) 560px, 100vw" /></div>
       </div>
     </article>
   )

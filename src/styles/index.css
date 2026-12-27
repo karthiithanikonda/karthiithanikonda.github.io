@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+/* Same width as Manrope, so the text does not jump when the font arrives. */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial');
+  size-adjust: 103%;
+  ascent-override: 103%;
+  descent-override: 29%;
+}
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+@theme inline {
+  --font-sans: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+  --color-ground: var(--ground);
+  --color-navy: var(--navy);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-scan: var(--scan);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+}
+
+:root {
+  color-scheme: dark;
+  --ground: #0a0d15;
+  --navy: #0f1526;
+  --raised: #161e34;
+  --line: #263150;
+  --ink: #f0f2f8;
+  --soft: #a3adc6;
+  --accent: #8ea2ff;
+  --accent-ink: #0a0d15;
+  --scan: #5fd9ec;
+  --good: #7bdcae;
+  --warn: #f2c66d;
+  --panel-from: #26366e;
+  --panel-to: #111931;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: #ffffff;
+  --navy: #eef1fb;
+  --raised: #ffffff;
+  --line: #cfd6ea;
+  --ink: #10162a;
+  --soft: #4b5673;
+  --accent: #3247c9;
+  --accent-ink: #ffffff;
+  --scan: #0b7285;
+  --good: #14694a;
+  --warn: #7f5300;
+  --panel-from: #c3cefa;
+  --panel-to: #e6ebfd;
+}
+
+@layer base {
+  html { scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ground text-ink font-sans antialiased; line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3, h4 { text-wrap: balance; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; }
+  p { text-wrap: pretty; }
+  a, button, summary { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--scan); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+  .section { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+  .h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); letter-spacing: -0.035em; }
+  .link { @apply text-accent underline decoration-1 underline-offset-4 hover:decoration-2; }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 font-semibold whitespace-nowrap;
+    transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-main { @apply bg-accent text-accent-ink; }
+  .btn-main:hover { background: color-mix(in oklab, var(--accent) 84%, var(--ink)); }
+  .btn-line { @apply border border-line text-ink; }
+  .btn-line:hover { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, transparent); }
+  .field { @apply w-full rounded-lg border border-line bg-ground px-4 py-3 text-base text-ink; }
+  .field[aria-invalid='true'] { border-color: var(--warn); }
+
+  /* Portrait panel with the box that the face detection script returned */
+  .portrait { background: radial-gradient(110% 80% at 70% 18%, var(--panel-from), var(--panel-to)); }
+  .scanbox { position: absolute; --c: var(--scan); --w: 3px; --l: 26px;
+    background:
+      linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--w), linear-gradient(var(--c) 0 0) 0 0 / var(--w) var(--l),
+      linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--w), linear-gradient(var(--c) 0 0) 100% 0 / var(--w) var(--l),
+      linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--w), linear-gradient(var(--c) 0 0) 0 100% / var(--w) var(--l),
+      linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--w), linear-gradient(var(--c) 0 0) 100% 100% / var(--w) var(--l);
+    background-repeat: no-repeat; }
+  [data-theme='light'] .scanbox { --c: #0b7285; }
+
+  .shot { @apply overflow-hidden rounded-xl border border-line bg-navy; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .card:hover .shot img { transform: scale(1.02); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .enter { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .lock { animation: lock 0.8s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  /* Sections move in while they scroll into view. Without support they are simply visible. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise-soft linear backwards; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+@keyframes rise { from { transform: translateY(18px); } }
+@keyframes rise-soft { from { transform: translateY(36px); } }
+@keyframes lock { from { opacity: 0; transform: scale(1.35); } }

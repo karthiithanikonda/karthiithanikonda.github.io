@@ -94,15 +94,14 @@
   .field[aria-invalid='true'] { border-color: var(--warn); }
 
   /* Portrait panel with the box that the face detection script returned */
-  .portrait { background: radial-gradient(110% 80% at 70% 18%, var(--panel-from), var(--panel-to)); }
-  .scanbox { position: absolute; --c: var(--scan); --w: 3px; --l: 26px;
+  .portrait { background: radial-gradient(95% 80% at 62% 22%, #5c74b6, #1c284c); }
+  .scanbox { position: absolute; --c: #5fd9ec; --w: 3px; --l: 26px;
     background:
       linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--w), linear-gradient(var(--c) 0 0) 0 0 / var(--w) var(--l),
       linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--w), linear-gradient(var(--c) 0 0) 100% 0 / var(--w) var(--l),
       linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--w), linear-gradient(var(--c) 0 0) 0 100% / var(--w) var(--l),
       linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--w), linear-gradient(var(--c) 0 0) 100% 100% / var(--w) var(--l);
     background-repeat: no-repeat; }
-  [data-theme='light'] .scanbox { --c: #0b7285; }
 
   .shot { @apply overflow-hidden rounded-xl border border-line bg-navy; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }

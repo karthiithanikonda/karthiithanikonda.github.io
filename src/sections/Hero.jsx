@@ -27,9 +27,9 @@ export function Hero() {
         </div>
         <figure className="order-1 mx-auto w-full max-w-[14.5rem] sm:max-w-xs lg:order-2 lg:mr-0 lg:max-w-[clamp(20rem,calc((100svh-19rem)*0.8),32rem)]">
           <div className="portrait relative aspect-[4/5] overflow-hidden rounded-2xl">
-            <img src={asset('images/karthik-800.webp')} srcSet={`${asset('images/karthik-480.webp')} 480w, ${asset('images/karthik-800.webp')} 800w`} sizes="(min-width: 64rem) 500px, 20rem" width="800" height="1000" alt="Karthik Thanikonda, wearing glasses and a striped shirt" fetchPriority="high" className="absolute inset-0 h-full w-full" />
+            <img src={asset('images/karthik-800.webp')} srcSet={`${asset('images/karthik-480.webp')} 480w, ${asset('images/karthik-800.webp')} 800w`} sizes="(min-width: 64rem) 500px, 20rem" width="800" height="1000" alt="Karthik Thanikonda in a navy suit, white shirt and burgundy tie" fetchPriority="high" className="absolute inset-0 h-full w-full" />
             {/* Position and size in percent, exactly as face_detection.py returned them for this photo */}
-            <div aria-hidden="true" className="scanbox lock" style={{ left: '26.6%', top: '12.9%', width: '52.5%', height: '42%' }} />
+            <div aria-hidden="true" className="scanbox lock" style={{ left: '23.2%', top: '19.5%', width: '56.8%', height: '45.4%' }} />
           </div>
           <figcaption className="mt-3 text-[0.95rem] text-soft">1 face found, by <a className="link" href={projectHref('face-detection')}>my own OpenCV script</a></figcaption>
         </figure>

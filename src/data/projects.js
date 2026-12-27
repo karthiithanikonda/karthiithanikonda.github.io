@@ -343,7 +343,7 @@ export const projects = [
       { t: 'Faces from the side, which the frontal model often misses', s: 'partial' },
     ],
     challenges: [
-      { t: 'False hits', d: 'On the uncropped version of my photo, the script also marked a spot on the wall. Its scale step and the number of neighbours required decide between missed faces and false hits.' },
+      { t: 'False hits', d: 'On an earlier photo of me, the script also marked a spot on the wall. Its scale step and the number of neighbours required decide between missed faces and false hits.' },
     ],
     learned: 'Classic methods are fast and easy to understand, and their limits explain why my deepfake project uses a neural face detector instead.',
     role: 'This was a minor course project. The classifier itself is the pre-trained one that comes with OpenCV.',

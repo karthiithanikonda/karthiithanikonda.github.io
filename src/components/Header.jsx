@@ -6,7 +6,7 @@ import { useTheme } from '../hooks/useTheme'
 import { asset, section } from '../utils/links'
 
 export const nav = [
-  ['home', 'Home'], ['about', 'About'], ['skills', 'Skills'], ['projects', 'Projects'],
+  ['home', 'Home'], ['projects', 'Projects'], ['experience', 'Experience'], ['skills', 'Skills'], ['about', 'About'],
   ['education', 'Education'], ['certifications', 'Certifications'], ['contact', 'Contact'],
 ]
 const ids = nav.map(([id]) => id)
@@ -45,7 +45,7 @@ export function Header({ onProject = false }) {
         <a href={section('home')} aria-label={`${profile.initials}, ${profile.name}, home`} className="mr-auto grid size-11 place-items-center rounded-lg bg-accent text-lg font-extrabold tracking-tight text-accent-ink">{profile.initials}</a>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex">
-            {links('relative flex h-11 items-center px-3 text-[0.95rem] font-medium text-soft transition-colors hover:text-ink aria-[current]:text-ink after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-scan after:transition-transform aria-[current]:after:scale-x-100')}
+            {links('relative flex h-11 items-center px-2.5 text-[0.95rem] font-medium text-soft transition-colors hover:text-ink aria-[current]:text-ink after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-scan after:transition-transform aria-[current]:after:scale-x-100')}
           </ul>
         </nav>
         <button type="button" onClick={toggleTheme} aria-label={theme === 'light' ? 'Use dark theme' : 'Use light theme'} className="grid size-11 place-items-center rounded-lg text-soft transition-colors hover:bg-navy hover:text-ink">

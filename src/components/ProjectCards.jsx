@@ -21,7 +21,7 @@ function Actions({ project, main = false }) {
       {/* The title is the real link of the card; this repeats it for the eye. */}
       <span aria-hidden="true" className={`btn ${main ? 'btn-main' : 'btn-line'}`}>View details<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
       {project.repo && <a href={project.repo} aria-label={`GitHub: ${project.name}`} className="btn btn-line relative z-10"><GitHubIcon />GitHub</a>}
-      {project.live && <a href={project.live} aria-label={`Open site: ${project.name}`} className="btn btn-line relative z-10"><ExternalLink aria-hidden="true" className="size-4" />Open site</a>}
+      {project.live && <a href={project.live} aria-label={`Open site: ${project.name}`} className="btn btn-main relative z-10"><ExternalLink aria-hidden="true" className="size-4" />Open site</a>}
     </div>
   )
 }
@@ -43,7 +43,7 @@ const Meta = ({ project }) => (
 export function LeadCard({ project }) {
   return (
     <article className="card group relative grid overflow-hidden rounded-2xl border border-line bg-navy transition-colors hover:border-accent lg:grid-cols-[1.02fr_1fr]">
-      <div className="flex flex-col gap-6 p-6 sm:p-9 lg:p-11">
+      <div className="flex flex-col gap-6 p-6 sm:p-9 lg:p-10">
         <Meta project={project} />
         <div>
           <Title project={project} className="text-[clamp(2rem,4vw,3.1rem)]" />
@@ -58,6 +58,7 @@ export function LeadCard({ project }) {
             </div>
           ))}
         </dl>
+        <div className="max-w-xl border-l-2 border-scan pl-4"><p className="font-bold">{project.story.t}</p><p className="mt-1 text-soft">{project.story.d}</p></div>
         <Stack items={project.stack} />
         <div className="mt-auto"><Actions project={project} main /></div>
       </div>
@@ -71,13 +72,14 @@ export function LeadCard({ project }) {
 export function ProjectCard({ project, large = false }) {
   return (
     <article className="card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-navy transition-colors hover:border-accent">
-      <div className={`shot relative rounded-none border-0 border-b ${large ? 'aspect-[16/10]' : 'aspect-[16/10]'}`}>
+      <div className={`shot relative rounded-none border-0 border-b aspect-[16/10] ${large ? '' : 'max-sm:hidden'}`}>
         <ProjectVisual project={project} sizes={large ? '(min-width: 48rem) 600px, 100vw' : '(min-width: 64rem) 400px, (min-width: 48rem) 50vw, 100vw'} />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">
         <Meta project={project} />
         <Title project={project} className={large ? 'text-3xl' : 'text-2xl'} />
         <p className={large ? 'text-lg' : ''}>{project.summary}</p>
+        {project.result && <p className="font-bold text-scan">{project.result}</p>}
         <Stack items={project.stack} />
         <div className="mt-auto pt-2"><Actions project={project} /></div>
       </div>

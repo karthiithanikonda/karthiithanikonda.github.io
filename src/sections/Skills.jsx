@@ -15,7 +15,7 @@ function Row({ title, text, children }) {
 
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="section border-t border-line bg-navy">
+    <section id="skills" aria-labelledby="skills-title" className="section border-t border-line">
       <div className="wrap">
         <div className="reveal mb-12 max-w-2xl">
           <h2 id="skills-title" className="h2">Technical skills</h2>
@@ -23,10 +23,10 @@ export function Skills() {
         </div>
         {skillGroups.map((g) => (
           <Row key={g.title} title={g.title} text={g.text}>
-            <ul className="grid gap-x-6 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid gap-x-6 gap-y-3.5 sm:grid-cols-2 sm:gap-y-6 xl:grid-cols-3">
               {g.items.map((s) => (
                 <li key={s.name} className="flex gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-ground text-accent"><TechIcon name={s.icon} /></span>
+                  <span className="grid size-11 shrink-0 sm:size-12 place-items-center rounded-xl border border-line bg-navy text-accent"><TechIcon name={s.icon} /></span>
                   <div className="leading-snug">
                     <p className="font-bold">{s.name}</p>
                     <p className="mt-0.5 text-[0.95rem] text-soft">{s.used}</p>

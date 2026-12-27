@@ -18,7 +18,7 @@ Lighthouse ran against a local server. Scores on the real address can be lower.
 
 ## Finished and tested
 
-Navigation with active section, phone menu, dark and light theme, project filters, 10 project pages, resume download, 17 certificates with viewer and PDF, contact form, copy address, back to top, page not found, link previews, sitemap and robots.txt.
+Navigation with active section, experience section with the letter of recommendation, phone menu, dark and light theme, project filters, 10 project pages, resume download, 17 certificates with viewer and PDF, contact form, copy address, back to top, page not found, link previews, sitemap and robots.txt.
 
 ## How the contact form works
 

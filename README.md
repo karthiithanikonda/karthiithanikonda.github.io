@@ -21,7 +21,8 @@ npm run dev
 | Projects | `src/data/projects.js`, pictures in `public/images/projects` |
 | Skills and coursework | `src/data/skills.js` |
 | Education and timeline | `src/data/education.js` |
-| Certificates and achievements | `src/data/certificates.js` |
+| Certificates and badge | `src/data/certificates.js` |
+| Internship and hackathons | `src/data/experience.js` |
 | Resume | Replace `public/resume/Karthik_Thanikonda_Resume.pdf` |
 | Colours | The variables at the top of `src/styles/index.css` |
 

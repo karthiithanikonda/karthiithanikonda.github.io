@@ -3,7 +3,7 @@ import { section } from '../utils/links'
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="section">
+    <section id="about" aria-labelledby="about-title" className="section border-t border-line">
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div className="reveal">
           <h2 id="about-title" className="h2">About me</h2>

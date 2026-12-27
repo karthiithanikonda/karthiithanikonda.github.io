@@ -1,13 +1,14 @@
 // Every number comes from the README or the reports in the project's own repository.
+// "result" is the green line on a card.
 // Feature state: "done", "partial" or "planned".
 const gh = (repo) => `https://github.com/karthiithanikonda/${repo}`
 
 export const filters = ['All', 'AI/ML', 'Full Stack', 'Computer Vision', 'Machine Learning']
 
 export const groups = [
-  { id: 'featured', title: 'Featured engineering projects' },
+  { id: 'featured', title: 'Featured projects' },
   { id: 'ai', title: 'AI and machine learning' },
-  { id: 'other', title: 'Other software' },
+  { id: 'other', title: 'Smaller projects and concepts' },
 ]
 
 export const projects = [
@@ -20,6 +21,7 @@ export const projects = [
     tags: ['AI/ML', 'Computer Vision', 'Machine Learning', 'Full Stack'],
     status: 'Working app, research continues',
     summary: 'Upload a video or a voice recording. Separate neural networks score the face and the sound, and the app shows which parts raised suspicion.',
+    story: { t: 'The voice model that looked too good', d: 'The first one was 99.97% accurate, because the fake clips began with a short silence. The silence was removed and the model trained again.' },
     stack: ['Python', 'PyTorch', 'OpenCV', 'FastAPI', 'React', 'PostgreSQL'],
     allStack: ['Python', 'PyTorch', 'OpenCV', 'FFmpeg', 'SciPy', 'scikit-learn', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'React', 'Vite', 'Docker', 'pytest'],
     repo: gh('Deepfake_Detection'),
@@ -70,6 +72,7 @@ export const projects = [
     tags: ['Full Stack'],
     status: 'Live',
     summary: 'Helps students in India find internships, hackathons and scholarships that fit their skills, explains every match and tracks each application.',
+    result: 'Live on the web, with 73 automatic tests',
     stack: ['React', 'TypeScript', 'Vite', 'Vitest', 'Playwright'],
     allStack: ['React 19', 'TypeScript', 'Vite', 'React Router', 'PDF.js', 'Vitest', 'Playwright', 'GitHub Actions'],
     repo: gh('opportunity'),
@@ -114,6 +117,7 @@ export const projects = [
     tags: ['Full Stack'],
     status: 'Working app, not hosted yet',
     summary: 'Keeps the projects, deadlines, files and conversations of a team together. When one person moves a task, everybody sees it move.',
+    result: 'Live updates, six roles, 26 database tables',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO'],
     allStack: ['React 19', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Node.js', 'Express 5', 'Socket.IO', 'PostgreSQL', 'Prisma', 'Vitest', 'Playwright', 'Docker', 'GitHub Actions'],
     repo: gh('TeamFlow'),
@@ -158,6 +162,7 @@ export const projects = [
     tags: ['AI/ML', 'Machine Learning', 'Full Stack'],
     status: 'Working app',
     summary: 'Pick up to five movies you love. It finds similar ones among 4,803 titles and says why each one fits.',
+    result: '59.5% of lists had a movie the person liked, up from 32.1% in my first version',
     stack: ['Python', 'scikit-learn', 'FastAPI', 'JavaScript'],
     allStack: ['Python', 'scikit-learn', 'Pandas', 'FastAPI', 'SQLite', 'JavaScript', 'HTML', 'CSS', 'pytest', 'Playwright', 'Docker'],
     repo: gh('Movie-Recommendation-System'),
@@ -203,6 +208,7 @@ export const projects = [
     tags: ['AI/ML', 'Machine Learning', 'Full Stack'],
     status: 'Student project, not a medical device',
     summary: 'A symptom checker in English, Telugu and Hindi. It shows likely conditions, how urgent they are and which kind of doctor to see.',
+    result: 'Right condition in the top three for 98.1% of computer-made examples',
     stack: ['Python', 'scikit-learn', 'FastAPI', 'SQLite'],
     allStack: ['Python', 'scikit-learn', 'FastAPI', 'SQLAlchemy', 'SQLite', 'JavaScript', 'Web Speech API', 'pytest'],
     repo: gh('AI-Based-Disease-Prediction-System'),
@@ -244,6 +250,7 @@ export const projects = [
     tags: ['AI/ML', 'Full Stack'],
     status: 'Working app',
     summary: 'Answers questions from your own notes with the source, and turns them into quizzes, flashcards and a study plan.',
+    result: '58 of 60 check questions correct, with sources',
     stack: ['Python', 'FastAPI', 'LLM APIs', 'SQLite'],
     allStack: ['Python', 'FastAPI', 'Gemini, OpenAI or Claude API', 'Ollama', 'SQLAlchemy', 'SQLite', 'PostgreSQL', 'JavaScript', 'Docker', 'pytest'],
     repo: gh('Student-Chatbot'),
@@ -285,6 +292,7 @@ export const projects = [
     tags: ['AI/ML', 'Machine Learning'],
     status: 'Learning project',
     summary: 'A support vector machine behind a small web form, with an honest account of how often it is wrong.',
+    result: '77.3% accuracy, and it says what it misses',
     stack: ['Python', 'scikit-learn', 'Flask', 'SQLite'],
     allStack: ['Python', 'scikit-learn', 'Pandas', 'NumPy', 'Flask', 'SQLite', 'Jupyter Notebook', 'HTML', 'CSS'],
     repo: gh('Diabetes-Prediction-Using-Machine-Learning'),
@@ -318,7 +326,7 @@ export const projects = [
   },
   {
     slug: 'face-detection',
-    group: 'ai',
+    group: 'other',
     name: 'Face Detection',
     title: 'Computer Vision-Based Face Detection',
     category: 'Computer vision',

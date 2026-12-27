@@ -1,17 +1,12 @@
 // "file" is the name in public/certificates (PDF) and public/images/certificates (preview).
 export const certificateGroups = [
   {
-    title: 'Courses',
+    title: 'Graded courses',
     items: [
       { file: 'nptel-python', title: 'The Joy of Computing using Python', issuer: 'NPTEL, IIT Madras', date: 'Jul to Oct 2026', result: 'Elite, 85%', size: [1400, 990] },
       { file: 'saylor-ai', title: 'CS205: Building with Artificial Intelligence', issuer: 'Saylor University', date: 'Jul 2026', result: '96.08%', size: [1400, 1084] },
       { file: 'saylor-os', title: 'CS401: Operating Systems', issuer: 'Saylor University', date: 'Jul 2026', result: '94%', size: [1400, 1084] },
       { file: 'saylor-cpp', title: 'CS107: C++ Programming', issuer: 'Saylor University', date: 'Jul 2026', result: '92.5%', size: [1400, 1084] },
-      { file: 'hp-ai', title: 'AI for Beginners', issuer: 'HP LIFE', date: 'Jul 2026', size: [1400, 989] },
-      { file: 'hp-critical-thinking', title: 'Critical Thinking in the AI Era', issuer: 'HP LIFE', date: 'Jul 2026', size: [1400, 989] },
-      { file: 'codechef-learn-python', title: 'Learn Python Programming', issuer: 'CodeChef', date: 'Jun 2026', size: [1400, 958] },
-      { file: 'codechef-practice-python', title: 'Practice Python', issuer: 'CodeChef', date: 'Jun 2026', size: [1400, 957] },
-      { title: 'Java (Basic)', issuer: 'HackerRank' },
     ],
   },
   {
@@ -27,18 +22,16 @@ export const certificateGroups = [
     ],
   },
   {
-    title: 'AI internship and training, TopGrade Innovation',
-    note: '10 July to 11 September 2026, "Master the Art of Artificial Intelligence".',
+    title: 'Short courses',
+    folded: true,
     items: [
-      { file: 'topgrade-internship', title: 'Internship certificate', issuer: 'TopGrade Innovation', date: 'Sep 2026', size: [1400, 989] },
-      { file: 'topgrade-recommendation', title: 'Letter of recommendation', issuer: 'TopGrade Innovation', date: 'Sep 2026', size: [989, 1400] },
-      { file: 'topgrade-training', title: 'Training certificate', issuer: 'TopGrade Innovation', date: 'Sep 2026', size: [1400, 989] },
+      { file: 'hp-ai', title: 'AI for Beginners', issuer: 'HP LIFE', date: 'Jul 2026', size: [1400, 989] },
+      { file: 'hp-critical-thinking', title: 'Critical Thinking in the AI Era', issuer: 'HP LIFE', date: 'Jul 2026', size: [1400, 989] },
+      { file: 'codechef-learn-python', title: 'Learn Python Programming', issuer: 'CodeChef', date: 'Jun 2026', size: [1400, 958] },
+      { file: 'codechef-practice-python', title: 'Practice Python', issuer: 'CodeChef', date: 'Jun 2026', size: [1400, 957] },
+      { title: 'Java (Basic)', issuer: 'HackerRank' },
     ],
   },
 ]
 
-export const achievements = [
-  { title: '1,000 problems on CodeChef', text: 'Problem Solver Diamond badge, after Silver at 250 and Gold at 500.', badge: true },
-  { title: 'VIT-AP 24-hour hackathon', text: 'Developed the first AI disease prediction system.' },
-  { title: 'Deploy IT mini hackathon', text: 'Built the first version of OpportUnity in 8 hours.' },
-]
+export const badge = { title: '1,000 problems solved on CodeChef', text: 'Problem Solver Diamond badge, after Silver at 250 and Gold at 500.' }

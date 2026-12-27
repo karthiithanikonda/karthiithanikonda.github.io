@@ -47,6 +47,17 @@ export function ProjectPage({ project: p }) {
           <Block title="The solution"><p className="mt-4 text-lg">{p.solution}</p></Block>
         </div>
 
+        {p.metrics.length > 0 && (
+          <Block title="Results">
+            <dl className="mt-6 flex flex-wrap gap-x-14 gap-y-6">
+              {p.metrics.map((m) => (
+                <div key={m.label} className="flex max-w-56 flex-col-reverse justify-end"><dt className="text-soft">{m.label}</dt><dd className="text-5xl font-extrabold tracking-tight text-scan">{m.value}</dd></div>
+              ))}
+            </dl>
+            {p.metricsNote && <p className="mt-6 max-w-3xl">{p.metricsNote}</p>}
+          </Block>
+        )}
+
         <figure>
           <div className={`mx-auto ${p.phone ? 'grid items-center gap-6 md:grid-cols-[1fr_15rem]' : p.image && p.image.w / p.image.h < 1.25 ? 'max-w-4xl' : ''}`}>
             <div className={`shot ${p.illustration ? 'aspect-[16/10]' : ''}`}><ProjectVisual project={p} eager sizes="(min-width: 80rem) 1200px, 100vw" /></div>
@@ -59,17 +70,6 @@ export function ProjectPage({ project: p }) {
           <div className="mt-6"><Flow steps={p.flow} /></div>
           {p.flowNote && <p className="mt-4 text-soft">{p.flowNote}</p>}
         </Block>
-
-        {p.metrics.length > 0 && (
-          <Block title="Results">
-            <dl className="mt-6 flex flex-wrap gap-x-14 gap-y-6">
-              {p.metrics.map((m) => (
-                <div key={m.label} className="flex max-w-56 flex-col-reverse justify-end"><dt className="text-soft">{m.label}</dt><dd className="text-5xl font-extrabold tracking-tight text-scan">{m.value}</dd></div>
-              ))}
-            </dl>
-            {p.metricsNote && <p className="mt-6 max-w-3xl">{p.metricsNote}</p>}
-          </Block>
-        )}
 
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
           <Block title="What works, and what does not yet">

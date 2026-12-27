@@ -51,7 +51,7 @@ export function ProjectPage({ project: p }) {
 
         {p.metrics.length > 0 && (
           <Block title="Results">
-            <dl className="mt-6 flex flex-wrap gap-x-14 gap-y-6">
+            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:flex sm:flex-wrap sm:gap-x-14">
               {p.metrics.map((m) => (
                 <div key={m.label} className="flex max-w-56 flex-col-reverse justify-end"><dt className="text-soft">{m.label}</dt><dd className="text-5xl font-extrabold tracking-tight text-scan">{m.value}</dd></div>
               ))}
@@ -108,7 +108,7 @@ export function ProjectPage({ project: p }) {
 
         {p.gallery.length > 0 && (
           <Block title="More screens">
-            <div className={`mt-6 grid items-start gap-6 ${p.gallery.length > 1 ? 'md:grid-cols-2' : 'max-w-4xl'}`}>
+            <div className={`mt-6 grid items-end gap-6 ${p.gallery.length > 1 ? 'md:grid-cols-2' : 'max-w-4xl'}`}>
               {p.gallery.map((g) => <figure key={g.src} className="first:nth-last-3:md:col-span-2"><div className="shot"><Picture src={g.src} w={g.w} h={g.h} alt={g.alt} sizes="(min-width: 48rem) 600px, 100vw" /></div><figcaption className="mt-2.5 text-soft">{g.c}</figcaption></figure>)}
             </div>
           </Block>

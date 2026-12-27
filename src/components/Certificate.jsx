@@ -8,7 +8,7 @@ export function Certificate({ item, onOpen }) {
   const body = (
     <>
       <span className="aspect-[7/5] w-28 shrink-0 overflow-hidden rounded-md bg-white sm:w-32">
-        {item.file ? <img src={thumb(item.file)} width="480" height={Math.round((480 * item.size[1]) / item.size[0])} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+        {item.file ? <img src={thumb(item.file)} width="480" height={Math.round((480 * item.size[1]) / item.size[0])} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
           : <span className="grid h-full place-items-center bg-raised px-2 text-center text-sm font-semibold text-soft">{item.issuer}</span>}
       </span>
       <span className="min-w-0 leading-snug">

@@ -105,7 +105,13 @@
 
   .shot { @apply overflow-hidden rounded-xl border border-line bg-navy; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .card:hover .shot img { transform: scale(1.02); }
+
+  /* Pictures on project cards are always shown whole, on a quiet background */
+  .stage { min-height: 0; background: radial-gradient(120% 100% at 80% 0%, color-mix(in oklab, var(--panel-from) 62%, var(--panel-to)), var(--panel-to)); }
+  .stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; margin-inline: auto; border-radius: 0.5rem; box-shadow: 0 0 0 1px var(--line), 0 14px 32px -14px rgb(0 0 0 / 0.55); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .stage figure img { width: 100%; }
+  .stage > svg { border-radius: 0.5rem; box-shadow: 0 0 0 1px var(--line); }
+  .card:hover .stage img { transform: scale(1.015); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

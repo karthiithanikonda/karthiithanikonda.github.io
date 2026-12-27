@@ -25,7 +25,8 @@ export const projects = [
     stack: ['Python', 'PyTorch', 'OpenCV', 'FastAPI', 'React', 'PostgreSQL'],
     allStack: ['Python', 'PyTorch', 'OpenCV', 'FFmpeg', 'SciPy', 'scikit-learn', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'React', 'Vite', 'Docker', 'pytest'],
     repo: gh('Deepfake_Detection'),
-    image: { src: 'deepfake-audio', w: 1200, h: 1060, alt: 'Result page for a fake voice: 80.9% likely to be fake, with a spectrogram and a heatmap of the areas that raised the score' },
+    image: { src: 'deepfake-audio', w: 1200, h: 1048, alt: 'Result page for a fake voice: 80.9% likely to be fake, with a spectrogram and a heatmap of the areas that raised the score' },
+    imageCaption: 'A cloned voice, with the areas that raised the score',
     problem: 'A deepfake can change the face, the voice or both. Checking only one of them misses half of the story, and a bare "fake" verdict gives nobody a reason to believe it.',
     solution: 'The app treats face and voice as two questions. It scores them with separate models, joins the two probabilities and shows the evidence: heatmaps, suspicious moments and a PDF report.',
     metrics: [
@@ -79,9 +80,9 @@ export const projects = [
     learned: 'A score that looks perfect needs an explanation before it deserves trust. Balanced accuracy and false alarm rates say more than plain accuracy when almost every test clip is fake.',
     role: 'I defined the project, prepared the dataset and trained its first video, audio and image models. The current app, the retrained models and the tests were built with an AI coding assistant, following my requirements.',
     gallery: [
-      { src: 'deepfake-video', w: 1200, h: 506, alt: 'Result for a video whose face and sound were both scored as fake', c: 'Face and voice scored separately, then combined' },
-      { src: 'deepfake-dashboard', w: 1200, h: 760, alt: 'Dashboard with recent analyses and their results', c: 'Dashboard with recent analyses' },
-      { src: 'deepfake-upload', w: 1200, h: 760, alt: 'Upload page for a video with a separate audio file', c: 'Uploading a video with separate audio' },
+      { src: 'deepfake-video', w: 1200, h: 486, alt: 'Result for a video whose face and sound were both scored as fake', c: 'Face and voice scored separately, then combined' },
+      { src: 'deepfake-dashboard', w: 1200, h: 682, alt: 'Dashboard with recent analyses and their results', c: 'Dashboard with recent analyses' },
+      { src: 'deepfake-upload', w: 1200, h: 682, alt: 'Upload page for a video with a separate audio file', c: 'Uploading a video with separate audio' },
     ],
   },
   {
@@ -98,14 +99,14 @@ export const projects = [
     allStack: ['React 19', 'TypeScript', 'Vite', 'React Router', 'PDF.js', 'Vitest', 'Playwright', 'GitHub Actions'],
     repo: gh('opportunity'),
     live: 'https://karthiithanikonda.github.io/opportunity/',
-    image: { src: 'opportunity-home', w: 1280, h: 800, alt: 'OpportUnity home page with matched opportunities, next steps and the most useful skill to learn' },
+    image: { src: 'opportunity-home', w: 1280, h: 786, alt: 'OpportUnity home page with matched opportunities, next steps and the most useful skill to learn' },
     demo: {
       file: 'opportunity-demo',
       title: 'See it work in 28 seconds',
       steps: ['A student adds a year of study, skills and a field', 'Every opportunity gets a match score', 'The page explains the score and names the missing skills', 'The application moves through the tracker', 'The deadline is in the calendar'],
       note: 'A recording of the real app, without sound. The student is an example.',
     },
-    phone: { src: 'opportunity-phone', w: 360, h: 740, alt: 'An opportunity on a phone in the dark theme' },
+    phone: { src: 'opportunity-phone', w: 720, h: 1508, alt: 'An opportunity on a phone in the dark theme' },
     problem: 'Good opportunities are spread over many websites, and students often notice them after the deadline or cannot tell whether they fit.',
     solution: 'One place that lists them, gives each a match score with reasons, names the missing skills and turns an application into small steps with dates.',
     metrics: [
@@ -148,7 +149,7 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO'],
     allStack: ['React 19', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Node.js', 'Express 5', 'Socket.IO', 'PostgreSQL', 'Prisma', 'Vitest', 'Playwright', 'Docker', 'GitHub Actions'],
     repo: gh('TeamFlow'),
-    image: { src: 'teamflow-project', w: 1360, h: 850, alt: 'A TeamFlow project page in the dark theme with progress, blocked tasks and deadline warnings' },
+    image: { src: 'teamflow-project', w: 1360, h: 808, alt: 'A TeamFlow project page in the dark theme with progress, blocked tasks and deadline warnings' },
     problem: 'Teams keep tasks in one app, chat in another and reports in a spreadsheet. Nobody sees the whole picture, and late work is noticed too late.',
     solution: 'One web app with boards, sprints, chat and reports, which shows early which deadline is at risk and why.',
     metrics: [
@@ -176,7 +177,7 @@ export const projects = [
     learned: 'The hard part of a collaborative app is not the board. It is permissions, conflicts and what each person is allowed to see.',
     role: 'I specified the features and roles and tried the running app. The code was written with an AI coding assistant, and I use the project to study full-stack architecture.',
     gallery: [
-      { src: 'teamflow-analytics', w: 1360, h: 850, alt: 'Analytics page with tasks by status and completed tasks for each month', c: 'Analytics, with demo data' },
+      { src: 'teamflow-analytics', w: 1360, h: 658, alt: 'Analytics page with tasks by status and completed tasks for each month', c: 'Analytics, with demo data' },
       { src: 'teamflow-chat', w: 1360, h: 850, alt: 'Project chat between team members', c: 'Project chat, with demo data' },
     ],
   },
@@ -193,7 +194,7 @@ export const projects = [
     stack: ['Python', 'scikit-learn', 'FastAPI', 'JavaScript'],
     allStack: ['Python', 'scikit-learn', 'Pandas', 'FastAPI', 'SQLite', 'JavaScript', 'HTML', 'CSS', 'pytest', 'Playwright', 'Docker'],
     repo: gh('Movie-Recommendation-System'),
-    image: { src: 'movies-suggestions', w: 1360, h: 1000, alt: 'Movie suggestions for Inception, The Matrix and Interstellar' },
+    image: { src: 'movies-suggestions', w: 1400, h: 1172, alt: 'Movie suggestions for Inception, The Matrix and Interstellar' },
     problem: 'Long lists of popular movies are the same for everyone and do not say why a title was chosen.',
     solution: 'Content-based recommendation: each movie becomes a vector built from its cast, director, story and keywords. The closest movies are suggested, each with a reason.',
     metrics: [
@@ -222,7 +223,7 @@ export const projects = [
     learned: 'A recommendation needs a baseline. Suggesting the most-voted movies to everyone reached 32.0%, about the same as my first version.',
     role: 'I wrote the first version as a Jupyter notebook with TF-IDF and cosine similarity. The web app and the comparison were built with an AI coding assistant.',
     gallery: [
-      { src: 'movies-home', w: 1360, h: 1000, alt: 'Home page of the movie app with a search box and popular movies', c: 'Home page. The app draws its own posters' },
+      { src: 'movies-home', w: 1412, h: 1010, alt: 'Home page of the movie app with a search box and popular movies', c: 'Home page. The app draws its own posters' },
       { src: 'movies-movie', w: 1360, h: 1000, alt: 'Page for The Matrix Reloaded with story, cast and rating', c: 'A movie page' },
     ],
   },
@@ -239,7 +240,7 @@ export const projects = [
     stack: ['Python', 'scikit-learn', 'FastAPI', 'SQLite'],
     allStack: ['Python', 'scikit-learn', 'FastAPI', 'SQLAlchemy', 'SQLite', 'JavaScript', 'Web Speech API', 'pytest'],
     repo: gh('AI-Based-Disease-Prediction-System'),
-    image: { src: 'disease-result', w: 1360, h: 1028, alt: 'Result of a symptom check with likely conditions and the doctor to see' },
+    image: { src: 'disease-result', w: 1360, h: 884, alt: 'Result of a symptom check with likely conditions and the doctor to see' },
     problem: 'Many people do not know which doctor to visit, and most symptom checkers are only in English.',
     solution: 'The app reads a sentence such as "fever, no cough", asks the questions that narrow the result most and explains what it found. Fixed safety rules stand above the model.',
     metrics: [
@@ -363,7 +364,7 @@ export const projects = [
     stack: ['Python', 'OpenCV', 'Haar Cascade'],
     allStack: ['Python', 'OpenCV', 'Haar Cascade'],
     image: { src: 'face-steps', w: 1440, h: 900, alt: 'Three steps of the script on my photo: original, gray with equalized contrast, and the detected face in a box' },
-    problem: 'Before a program can analyse a face, it has to find it, in different light and at different sizes.',
+    problem: 'Before a program can analyze a face, it has to find it, in different light and at different sizes.',
     solution: 'A short Python program that prepares each picture and scans it with a pre-trained Haar Cascade classifier.',
     metrics: [],
     flow: [
@@ -378,7 +379,7 @@ export const projects = [
       { t: 'Faces from the side, which the frontal model often misses', s: 'partial' },
     ],
     challenges: [
-      { t: 'False hits', d: 'On an earlier photo of me, the script also marked a spot on the wall. Its scale step and the number of neighbours required decide between missed faces and false hits.' },
+      { t: 'False hits', d: 'On an earlier photo of me, the script also marked a spot on the wall. Its scale step and the number of neighbors required decide between missed faces and false hits.' },
     ],
     learned: 'Classic methods are fast and easy to understand, and their limits explain why my deepfake project uses a neural face detector instead.',
     role: 'This was a minor course project. The classifier itself is the pre-trained one that comes with OpenCV.',
@@ -421,7 +422,7 @@ export const projects = [
     ],
     learned: 'Rules are a good choice when an action must be predictable. A language model is a good choice when the question is open.',
     role: 'I wrote the first version, which answered simple questions and opened websites. It is being extended with an AI coding assistant while I test it on my laptop.',
-    gallery: [{ src: 'nova-maths', w: 1440, h: 900, alt: 'Maths page with a graph of x cubed minus 3x', c: 'The maths page' }],
+    gallery: [{ src: 'nova-maths', w: 1440, h: 862, alt: 'Maths page with a graph of x cubed minus 3x', c: 'The maths page' }],
   },
   {
     slug: 'hire-hub',

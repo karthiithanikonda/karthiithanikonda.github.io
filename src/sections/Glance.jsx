@@ -8,7 +8,7 @@ const subject = encodeURIComponent('Internship opportunity')
 export function Glance() {
   const [copied, copy] = useCopy(glance.copy, 'Copying is blocked in this browser')
   return (
-    <section aria-labelledby="glance-title" className="pt-14 sm:pt-20">
+    <section aria-labelledby="glance-title" className="py-14 sm:py-20">
       <div className="wrap grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
         <div>
           <h2 id="glance-title" className="text-[clamp(1.6rem,3vw,2.2rem)]">The short version for recruiters</h2>

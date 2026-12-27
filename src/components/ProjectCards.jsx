@@ -43,7 +43,7 @@ const Meta = ({ project }) => (
 export function LeadCard({ project }) {
   return (
     <article className="card group relative grid overflow-hidden rounded-2xl border border-line bg-navy transition-colors hover:border-accent lg:grid-cols-[1.02fr_1fr]">
-      <div className="flex flex-col gap-6 p-6 sm:p-9 lg:p-10">
+      <div className="flex flex-col justify-between gap-6 p-6 sm:p-9 lg:p-10">
         <Meta project={project} />
         <div>
           <Title project={project} className="text-[clamp(2rem,4vw,3.1rem)]" />
@@ -60,19 +60,27 @@ export function LeadCard({ project }) {
         </dl>
         <div className="max-w-xl border-l-2 border-scan pl-4"><p className="font-bold">{project.story.t}</p><p className="mt-1 text-soft">{project.story.d}</p></div>
         <Stack items={project.stack} />
-        <div className="mt-auto"><Actions project={project} main /></div>
+        <Actions project={project} main />
       </div>
-      <div className="shot min-h-72 rounded-none border-0 lg:relative">
-        <div className="h-full lg:absolute lg:inset-0 lg:pt-11 lg:pl-2"><div className="h-full overflow-hidden lg:rounded-tl-xl lg:border-t lg:border-l lg:border-line [&_img]:object-right-top"><Picture {...project.image} sizes="(min-width: 64rem) 640px, 100vw" /></div></div>
+      <div className="stage flex flex-col justify-center gap-6 p-4 sm:p-8 max-lg:order-first max-lg:border-b max-lg:border-line">
+        {[{ ...project.image, c: project.imageCaption }, project.gallery[0]].map(({ c, ...image }, i) => (
+          <figure key={image.src} className={i ? 'max-sm:hidden' : ''}>
+            <Picture {...image} sizes="(min-width: 64rem) 560px, 100vw" />
+            <figcaption className="mt-2.5 text-sm text-soft max-sm:hidden">{c}</figcaption>
+          </figure>
+        ))}
       </div>
     </article>
   )
 }
 
+// On a tablet, a card that is alone in the last row takes the whole width.
+const lastAlone = 'md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:flex-row'
+
 export function ProjectCard({ project, large = false }) {
   return (
-    <article className="card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-navy transition-colors hover:border-accent">
-      <div className={`shot relative rounded-none border-0 border-b aspect-[16/10] ${large ? '' : 'max-sm:hidden'}`}>
+    <article className={`card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-navy transition-colors hover:border-accent ${large ? '' : lastAlone}`}>
+      <div className={`stage grid aspect-[16/10] place-items-center border-b border-line p-4 sm:p-5 ${large ? '' : 'max-sm:hidden md:max-lg:group-[:last-child:nth-child(odd)]:w-1/2 md:max-lg:group-[:last-child:nth-child(odd)]:border-r md:max-lg:group-[:last-child:nth-child(odd)]:border-b-0'}`}>
         <ProjectVisual project={project} sizes={large ? '(min-width: 48rem) 600px, 100vw' : '(min-width: 64rem) 400px, (min-width: 48rem) 50vw, 100vw'} />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">

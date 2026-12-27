@@ -1,4 +1,6 @@
 import { ArrowLeft, ArrowRight, Check, CircleDashed, ExternalLink, TriangleAlert } from 'lucide-react'
+import { CaseStudy } from '../components/CaseStudy'
+import { Demo } from '../components/Demo'
 import { Flow } from '../components/Flow'
 import { Picture } from '../components/Picture'
 import { ProjectVisual } from '../components/ProjectCards'
@@ -58,6 +60,8 @@ export function ProjectPage({ project: p }) {
           </Block>
         )}
 
+        {p.demo && <Block title={p.demo.title}><Demo {...p.demo} /></Block>}
+
         <figure>
           <div className={`mx-auto ${p.phone ? 'grid items-center gap-6 md:grid-cols-[1fr_15rem]' : p.image && p.image.w / p.image.h < 1.25 ? 'max-w-4xl' : ''}`}>
             <div className={`shot ${p.illustration ? 'aspect-[16/10]' : ''}`}><ProjectVisual project={p} eager sizes="(min-width: 80rem) 1200px, 100vw" /></div>
@@ -65,6 +69,8 @@ export function ProjectPage({ project: p }) {
           </div>
           {p.imageNote && <figcaption className="mt-3 text-soft">{p.imageNote}</figcaption>}
         </figure>
+
+        {p.study && <Block title={p.study.title}><CaseStudy {...p.study} /></Block>}
 
         <Block title="How it works">
           <div className="mt-6"><Flow steps={p.flow} /></div>

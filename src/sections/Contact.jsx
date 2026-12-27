@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Check, Copy, Mail } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '../components/TechIcon'
 import { profile } from '../data/profile'
+import { useCopy } from '../hooks/useCopy'
 
 const checks = {
   name: (v) => (v.trim() ? '' : 'Enter your name.'),
@@ -58,11 +59,7 @@ function ContactForm() {
 }
 
 export function Contact() {
-  const [copied, setCopied] = useState('')
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(profile.email); setCopied('Copied') } catch { setCopied('Select the address to copy it') }
-    setTimeout(() => setCopied(''), 2500)
-  }
+  const [copied, copy] = useCopy(profile.email, 'Select the address to copy it')
   return (
     <section id="contact" aria-labelledby="contact-title" className="section border-t border-line bg-navy">
       <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">

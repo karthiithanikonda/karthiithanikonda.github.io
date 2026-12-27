@@ -23,6 +23,28 @@ export const facts = [
   { value: '1,000', label: 'problems solved on CodeChef, Diamond badge', section: 'certifications' },
 ]
 
+// The short version for recruiters. "copy" is the text behind the Copy button.
+export const glance = {
+  rows: [
+    { t: 'Looking for', d: 'An internship in AI/ML, software engineering or full-stack development' },
+    { t: 'Studying', d: 'Third year of B.Tech CSE (AI & ML) at RVR & JC College of Engineering, graduating in May 2028' },
+    { t: 'Works with', d: 'Python, PyTorch, scikit-learn, FastAPI, React, TypeScript and PostgreSQL' },
+    { t: 'Based in', d: profile.location },
+  ],
+  see: [
+    { t: 'Deepfake Detection', d: 'Test results, including the weak points', to: 'deepfake-detection' },
+    { t: 'OpportUnity', d: 'A live app with a 28-second demo', to: 'opportunity' },
+  ],
+  copy: `${profile.name}
+Third-year B.Tech student, Computer Science and Engineering (AI & ML), RVR & JC College of Engineering, Guntur. CGPA 8.59, graduating in May 2028.
+Looking for an internship in AI/ML, software engineering or full-stack development.
+Works with Python, PyTorch, scikit-learn, FastAPI, React, TypeScript and PostgreSQL.
+Main project: Deepfake Detection, which caught 94% of the fakes in a test with 3,216 clips.
+Portfolio: https://karthiithanikonda.github.io/
+LinkedIn: ${profile.linkedin}
+Email: ${profile.email}`,
+}
+
 export const about = {
   lead: 'I learn best by building something, testing it honestly and finding out where it fails.',
   paragraphs: [

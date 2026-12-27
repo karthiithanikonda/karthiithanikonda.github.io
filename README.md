@@ -32,7 +32,7 @@ A certificate needs `name.pdf` in `public/certificates`, and `name.webp` and `na
 
 No environment variables are required.
 
-**GitHub Pages.** Name the repository `karthiithanikonda.github.io`, choose **Settings > Pages > Source: GitHub Actions**, and push to `main`. The workflow in `.github/workflows` builds and publishes the site at https://karthiithanikonda.github.io/.
+**GitHub Pages.** The site is live at https://karthiithanikonda.github.io. Every push to `main` builds and publishes it through the workflow in `.github/workflows`. On Windows, `Upload_Portfolio.bat` does the push after you commit.
 
 **Vercel.** Choose **Add New > Project**, import the repository and press **Deploy**. Vercel finds the settings by itself.
 

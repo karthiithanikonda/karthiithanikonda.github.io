@@ -34,6 +34,27 @@ export const projects = [
       { value: '3,216', label: 'test clips the models had never seen' },
     ],
     metricsNote: 'FakeAVCeleb test split. Only 75 of these clips are fully real, and strongly compressed videos are much harder. The dataset is the only source tested so far.',
+    // From evaluation/results_v4/metrics.json and MODEL_EVALUATION_REPORT.md in the project's repository
+    study: {
+      title: 'Where it is strong, and where it fails',
+      intro: 'Share of clips that the app called fake, by what was changed in the clip.',
+      bars: [
+        { label: 'Fake face, fake voice', clips: '1,597', value: 100 },
+        { label: 'Real face, fake voice', clips: '75', value: 99 },
+        { label: 'Fake face, real voice', clips: '1,469', value: 87, note: 'The weak point: about one in eight is missed' },
+        { label: 'Fully real', clips: '75', value: 4, note: 'These are the false alarms, so lower is better' },
+      ],
+      table: {
+        title: 'Before and after the new models',
+        head: ['Same 3,216 clips', 'Before', 'Now'],
+        rows: [
+          ['Fully real clips called fake', '27%', '4%'],
+          ['Fakes missed', '10.1%', '6.3%'],
+          ['ROC-AUC, where 1 is perfect', '0.913', '0.990'],
+        ],
+      },
+      source: { t: 'Read the full evaluation report', href: `${gh('Deepfake_Detection')}/blob/main/docs/MODEL_EVALUATION_REPORT.md` },
+    },
     flow: [
       [{ t: 'Upload', d: 'Video, audio or both, checked with ffprobe' }],
       [{ t: 'Face path', d: 'Up to 16 frames, face found with YuNet' }, { t: 'Voice path', d: '16 kHz sound turned into spectrograms' }],
@@ -78,6 +99,12 @@ export const projects = [
     repo: gh('opportunity'),
     live: 'https://karthiithanikonda.github.io/opportunity/',
     image: { src: 'opportunity-home', w: 1280, h: 800, alt: 'OpportUnity home page with matched opportunities, next steps and the most useful skill to learn' },
+    demo: {
+      file: 'opportunity-demo',
+      title: 'See it work in 28 seconds',
+      steps: ['A student adds a year of study, skills and a field', 'Every opportunity gets a match score', 'The page explains the score and names the missing skills', 'The application moves through the tracker', 'The deadline is in the calendar'],
+      note: 'A recording of the real app, without sound. The student is an example.',
+    },
     phone: { src: 'opportunity-phone', w: 360, h: 740, alt: 'An opportunity on a phone in the dark theme' },
     problem: 'Good opportunities are spread over many websites, and students often notice them after the deadline or cannot tell whether they fit.',
     solution: 'One place that lists them, gives each a match score with reasons, names the missing skills and turns an application into small steps with dates.',

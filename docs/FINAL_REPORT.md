@@ -34,7 +34,7 @@ There is no server. The form checks the fields and opens the visitor's email app
 
 ## Not finished
 
-- The site is not published.
+- Not tested yet at its public address.
 - It was not tested on a real iPhone, in Safari or in Firefox.
 - HackerRank Java (Basic) has no certificate file or link.
 - There are no placeholders on the website.

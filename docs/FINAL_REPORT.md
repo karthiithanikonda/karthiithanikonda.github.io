@@ -37,5 +37,4 @@ There is no server. The form checks the fields and opens the visitor's email app
 - The site is not published.
 - It was not tested on a real iPhone, in Safari or in Firefox.
 - HackerRank Java (Basic) has no certificate file or link.
-- The resume says August 2028 as expected graduation, and the website says May 2028.
 - There are no placeholders on the website.

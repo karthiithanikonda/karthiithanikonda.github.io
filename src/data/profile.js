@@ -9,7 +9,7 @@ export const profile = {
     "I'm a third-year Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning. My main project, Deepfake Detection, caught 94% of the fakes in a test with 3,216 clips it had never seen.",
   availability: 'Open to AI/ML and software internships',
   location: 'Guntur, Andhra Pradesh, India',
-  email: 'karthikthanikonda1701@gmail.com',
+  email: 'karthiithanikonda1101@gmail.com',
   github: 'https://github.com/karthiithanikonda',
   linkedin: 'https://www.linkedin.com/in/karthik-thanikonda-b8b566412',
   resume: 'resume/Karthik_Thanikonda_Resume.pdf',

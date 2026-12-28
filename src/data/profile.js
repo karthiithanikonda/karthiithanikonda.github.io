@@ -19,7 +19,7 @@ export const profile = {
 export const facts = [
   { value: '94%', label: 'of fakes caught by Deepfake Detection, with 4% false alarms', to: 'deepfake-detection' },
   { value: '2 months', label: 'AI internship program, with a letter of recommendation', section: 'experience' },
-  { value: '8.59', label: 'CGPA in B.Tech CSE, AI & ML. Graduating in May 2028', section: 'education' },
+  { value: '8.51', label: 'CGPA in B.Tech CSE, AI & ML. Graduating in May 2028', section: 'education' },
   { value: '1,000', label: 'problems solved on CodeChef, Diamond badge', section: 'certifications' },
 ]
 
@@ -36,7 +36,7 @@ export const glance = {
     { t: 'OpportUnity', d: 'A live app with a 28-second demo', to: 'opportunity' },
   ],
   copy: `${profile.name}
-Third-year B.Tech student, Computer Science and Engineering (AI & ML), RVR & JC College of Engineering, Guntur. CGPA 8.59, graduating in May 2028.
+Third-year B.Tech student, Computer Science and Engineering (AI & ML), RVR & JC College of Engineering, Guntur. CGPA 8.51, graduating in May 2028.
 Looking for an internship in AI/ML, software engineering or full-stack development.
 Works with Python, PyTorch, scikit-learn, FastAPI, React, TypeScript and PostgreSQL.
 Main project: Deepfake Detection, which caught 94% of the fakes in a test with 3,216 clips.

@@ -4,7 +4,7 @@ export const education = {
   college: 'RVR & JC College of Engineering',
   place: 'Guntur, Andhra Pradesh',
   dates: 'July 2024 to May 2028 (expected)',
-  cgpa: '8.59',
+  cgpa: '8.51',
 }
 
 export const earlier = [
